@@ -63,7 +63,7 @@
   },
   "pr": {
     "title": "创建拉取请求",
-    "description": "推送分支并为"{{taskTitle}}"创建拉取请求",
+    "description": "推送分支并为「{{taskTitle}}」创建拉取请求",
     "errors": {
       "unknown": "创建拉取请求时发生未知错误",
       "invalidBranchName": "分支名称包含无效字符。只能使用字母、数字、连字符(-)、下划线(_)和正斜杠(/)。",
