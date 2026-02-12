@@ -26,6 +26,7 @@ import { getOAuthModeClearVars } from './env-utils';
 import { getAugmentedEnv } from '../env-utils';
 import { getToolInfo, getClaudeCliPathForSdk } from '../cli-tool-manager';
 import { killProcessGracefully, isWindows } from '../platform';
+import { getAppLanguage } from '../app-language';
 
 /**
  * Type for supported CLI tools
@@ -940,6 +941,7 @@ export class AgentProcessManager {
    * 2. Backend source .env (apps/backend/.env) - CLI defaults
    * 3. Project's .auto-claude/.env - Frontend-configured settings (memory, integrations)
    * 4. Project settings (graphitiMcpUrl, useClaudeMd) - Runtime overrides
+   * 5. UI language setting (CLAUDE_CODE_UI_LANGUAGE)
    */
   getCombinedEnv(projectPath: string): Record<string, string> {
     // Load app-wide memory settings from settings.json
@@ -952,8 +954,13 @@ export class AgentProcessManager {
     const projectFileEnv = this.loadProjectEnv(projectPath);
     const projectSettingsEnv = this.getProjectEnvVars(projectPath);
 
-    // Priority: app-wide memory -> backend .env -> project .env -> project settings
+    // UI language setting for backend agents
+    const uiLanguageEnv: Record<string, string> = {
+      CLAUDE_CODE_UI_LANGUAGE: getAppLanguage()
+    };
+
+    // Priority: app-wide memory -> backend .env -> project .env -> project settings -> UI language
     // Later sources override earlier ones
-    return { ...memoryEnv, ...autoBuildEnv, ...projectFileEnv, ...projectSettingsEnv };
+    return { ...memoryEnv, ...autoBuildEnv, ...projectFileEnv, ...projectSettingsEnv, ...uiLanguageEnv };
   }
 }

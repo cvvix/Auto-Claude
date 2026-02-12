@@ -10,6 +10,7 @@ Uses Claude agents to generate ideas of different types:
 - Code quality
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -24,6 +25,52 @@ from phase_config import (
     resolve_model_id,
 )
 from ui import print_status
+
+
+def get_language_instruction() -> str:
+    """
+    Get language instruction based on CLAUDE_CODE_UI_LANGUAGE env var.
+
+    Returns:
+        Language instruction string to add to prompts, or empty string if English.
+    """
+    ui_language = os.environ.get("CLAUDE_CODE_UI_LANGUAGE", "en").lower()
+
+    language_instructions = {
+        "zh": """
+
+## LANGUAGE REQUIREMENT
+
+The user has selected **Simplified Chinese (简体中文)** as their interface language.
+
+**CRITICAL**: All generated content MUST be in Simplified Chinese:
+- Idea titles and names
+- Idea descriptions
+- Implementation details
+- Benefits and rationale
+- Any user-facing text
+
+Code, file paths, and technical identifiers should remain in English.
+""",
+        "fr": """
+
+## LANGUAGE REQUIREMENT
+
+The user has selected **French (Français)** as their interface language.
+
+**CRITICAL**: All generated content MUST be in French:
+- Idea titles and names
+- Idea descriptions
+- Implementation details
+- Benefits and rationale
+- Any user-facing text
+
+Code, file paths, and technical identifiers should remain in English.
+""",
+    }
+
+    return language_instructions.get(ui_language, "")
+
 
 # Ideation types
 IDEATION_TYPES = [
@@ -88,6 +135,11 @@ class IdeationGenerator:
 
         # Load prompt
         prompt = prompt_path.read_text(encoding="utf-8")
+
+        # Add language instruction if not English
+        language_instruction = get_language_instruction()
+        if language_instruction:
+            prompt += f"\n\n---\n{language_instruction}\n"
 
         # Add context
         prompt += f"\n\n---\n\n**Output Directory**: {self.output_dir}\n"

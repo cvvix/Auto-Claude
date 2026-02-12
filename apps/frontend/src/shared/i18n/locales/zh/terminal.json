@@ -1,0 +1,50 @@
+{
+  "expand": {
+    "expand": "展开终端",
+    "collapse": "折叠终端"
+  },
+  "resume": {
+    "pending": "可恢复会话",
+    "pendingTooltip": "点击恢复之前的 Claude 会话",
+    "resumeAllSessions": "恢复全部"
+  },
+  "auth": {
+    "terminalTitle": "认证：{{profileName}}",
+    "maxTerminalsReached": "无法打开认证终端：已达到最大终端数量。请先关闭一个终端。"
+  },
+  "worktree": {
+    "create": "工作区",
+    "createNew": "新建工作区",
+    "existing": "终端工作区",
+    "taskWorktrees": "任务工作区",
+    "otherWorktrees": "其他",
+    "createTitle": "创建终端工作区",
+    "createDescription": "为此终端创建一个隔离的工作空间。所有工作都将在工作区目录中进行。",
+    "name": "工作区名称",
+    "namePlaceholder": "my-feature",
+    "nameRequired": "工作区名称是必填项",
+    "nameInvalid": "名称必须以字母或数字开头和结尾",
+    "nameHelp": "小写字母、数字、连字符和下划线（空格将转换为连字符）",
+    "associateTask": "关联任务",
+    "selectTask": "选择一个任务...",
+    "noTask": "无任务（独立工作区）",
+    "createBranch": "创建 Git 分支",
+    "branchHelp": "创建分支：{{branch}}",
+    "baseBranch": "基础分支",
+    "selectBaseBranch": "选择基础分支...",
+    "searchBranch": "搜索分支...",
+    "noBranchFound": "未找到分支",
+    "useProjectDefault": "使用项目默认值（{{branch}}）",
+    "baseBranchHelp": "用于创建工作区的分支",
+    "openInIDE": "在 IDE 中打开",
+    "maxReached": "已达到 12 个终端工作区的上限",
+    "alreadyExists": "已存在同名工作区",
+    "searchPlaceholder": "搜索工作区...",
+    "noResults": "未找到工作区",
+    "deleteTitle": "删除工作区？",
+    "deleteDescription": "这将永久删除工作区及其分支。任何未提交的更改都将丢失。",
+    "detached": "（分离）",
+    "remotePushFailed": "远程跟踪未设置",
+    "remotePushFailedDescription": "工作区已创建，但分支无法推送到远程。您可能需要手动运行 git push -u。"
+  }
+}
