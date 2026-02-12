@@ -817,6 +817,17 @@ def create_client(
         f"and build-progress.txt updates."
     )
 
+    # Inject language instruction based on CLAUDE_CODE_UI_LANGUAGE env var
+    ui_language = os.environ.get("CLAUDE_CODE_UI_LANGUAGE", "en").lower()
+    language_instructions = {
+        "zh": "\n\n请用简体中文回复。",
+        "fr": "\n\nVeuillez répondre en français.",
+    }
+    if ui_language in language_instructions:
+        base_prompt += language_instructions[ui_language]
+        if os.environ.get("DEBUG", "").lower() in ("true", "1"):
+            print(f"[Client] UI language set to: {ui_language}")
+
     # Include CLAUDE.md if enabled and present
     if should_use_claude_md():
         claude_md_content = load_claude_md(project_dir)
