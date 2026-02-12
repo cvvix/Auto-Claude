@@ -13,6 +13,7 @@ This approach:
 """
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -133,6 +134,57 @@ def get_relative_spec_path(spec_dir: Path, project_dir: Path) -> str:
         return f"./auto-claude/specs/{spec_dir.name}"
 
 
+def get_language_instruction() -> str:
+    """
+    Get language instruction based on CLAUDE_CODE_UI_LANGUAGE env var.
+
+    Returns:
+        Language instruction string to add to prompts, or empty string if English.
+    """
+    ui_language = os.environ.get("CLAUDE_CODE_UI_LANGUAGE", "en").lower()
+
+    language_instructions = {
+        "zh": """
+
+## LANGUAGE REQUIREMENT
+
+The user has selected **Simplified Chinese (简体中文)** as their interface language.
+
+**CRITICAL**: All generated content MUST be in Simplified Chinese:
+- Feature titles and names
+- Feature descriptions
+- User stories
+- Acceptance criteria
+- Phase names and descriptions
+- Milestone titles and descriptions
+- Vision statements
+- Any user-facing text
+
+Code, file paths, and technical identifiers should remain in English.
+""",
+        "fr": """
+
+## LANGUAGE REQUIREMENT
+
+The user has selected **French (Français)** as their interface language.
+
+**CRITICAL**: All generated content MUST be in French:
+- Feature titles and names
+- Feature descriptions
+- User stories
+- Acceptance criteria
+- Phase names and descriptions
+- Milestone titles and descriptions
+- Vision statements
+- Any user-facing text
+
+Code, file paths, and technical identifiers should remain in English.
+""",
+    }
+
+    return language_instructions.get(ui_language, "")
+
+
 def generate_environment_context(project_dir: Path, spec_dir: Path) -> str:
     """
     Generate environment context header for prompts.
@@ -224,6 +276,11 @@ def generate_subtask_prompt(
 
     # Environment context first
     sections.append(generate_environment_context(project_dir, spec_dir))
+
+    # Add language instruction if not English
+    language_instruction = get_language_instruction()
+    if language_instruction:
+        sections.append(language_instruction)
 
     # Header
     sections.append(f"""# Subtask Implementation Task
@@ -392,6 +449,11 @@ def generate_planner_prompt(spec_dir: Path, project_dir: Path | None = None) -> 
 
     # Build header with environment context
     header = generate_environment_context(project_dir, spec_dir)
+
+    # Add language instruction if not English
+    language_instruction = get_language_instruction()
+    if language_instruction:
+        header += language_instruction
 
     # Add spec-specific instructions
     header += f"""## SPEC LOCATION

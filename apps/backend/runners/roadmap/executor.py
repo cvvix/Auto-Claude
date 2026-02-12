@@ -2,11 +2,63 @@
 Execution layer for agents and scripts in the roadmap generation process.
 """
 
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 from debug import debug, debug_detailed, debug_error, debug_success
+
+
+def get_language_instruction() -> str:
+    """
+    Get language instruction based on CLAUDE_CODE_UI_LANGUAGE env var.
+
+    Returns:
+        Language instruction string to add to prompts, or empty string if English.
+    """
+    ui_language = os.environ.get("CLAUDE_CODE_UI_LANGUAGE", "en").lower()
+
+    language_instructions = {
+        "zh": """
+
+## LANGUAGE REQUIREMENT
+
+The user has selected **Simplified Chinese (简体中文)** as their interface language.
+
+**CRITICAL**: All generated content MUST be in Simplified Chinese:
+- Feature titles and names
+- Feature descriptions
+- User stories
+- Acceptance criteria
+- Phase names and descriptions
+- Milestone titles and descriptions
+- Vision statements
+- Any user-facing text
+
+Code, file paths, and technical identifiers should remain in English.
+""",
+        "fr": """
+
+## LANGUAGE REQUIREMENT
+
+The user has selected **French (Français)** as their interface language.
+
+**CRITICAL**: All generated content MUST be in French:
+- Feature titles and names
+- Feature descriptions
+- User stories
+- Acceptance criteria
+- Phase names and descriptions
+- Milestone titles and descriptions
+- Vision statements
+- Any user-facing text
+
+Code, file paths, and technical identifiers should remain in English.
+""",
+    }
+
+    return language_instructions.get(ui_language, "")
 
 
 class ScriptExecutor:
@@ -106,6 +158,11 @@ class AgentExecutor:
         debug_detailed(
             "roadmap_executor", "Loaded prompt file", prompt_length=len(prompt)
         )
+
+        # Add language instruction if not English
+        language_instruction = get_language_instruction()
+        if language_instruction:
+            prompt += f"\n\n---\n{language_instruction}\n"
 
         # Add context
         prompt += f"\n\n---\n\n**Output Directory**: {self.output_dir}\n"

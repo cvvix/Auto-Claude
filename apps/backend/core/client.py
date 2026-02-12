@@ -820,8 +820,36 @@ def create_client(
     # Inject language instruction based on CLAUDE_CODE_UI_LANGUAGE env var
     ui_language = os.environ.get("CLAUDE_CODE_UI_LANGUAGE", "en").lower()
     language_instructions = {
-        "zh": "\n\n请用简体中文回复。",
-        "fr": "\n\nVeuillez répondre en français.",
+        "zh": """
+
+## LANGUAGE SETTING
+
+The user has selected **Simplified Chinese (简体中文)** as their interface language.
+
+You MUST respond in Simplified Chinese for ALL user-facing content, including:
+- Feature names and descriptions
+- Roadmap items and phases
+- Ideation ideas and suggestions
+- Commit messages and documentation
+- Any text that will be displayed to the user
+
+Code, file paths, variable names, and technical identifiers should remain in English.
+""",
+        "fr": """
+
+## LANGUAGE SETTING
+
+The user has selected **French (Français)** as their interface language.
+
+You MUST respond in French for ALL user-facing content, including:
+- Feature names and descriptions
+- Roadmap items and phases
+- Ideation ideas and suggestions
+- Commit messages and documentation
+- Any text that will be displayed to the user
+
+Code, file paths, variable names, and technical identifiers should remain in English.
+""",
     }
     if ui_language in language_instructions:
         base_prompt += language_instructions[ui_language]
